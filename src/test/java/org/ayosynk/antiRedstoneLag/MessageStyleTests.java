@@ -1,6 +1,8 @@
 package org.ayosynk.antiRedstoneLag;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.ayosynk.antiRedstoneLag.config.MessageManager;
 import org.ayosynk.antiRedstoneLag.config.MessagesConfig;
@@ -55,5 +57,30 @@ class MessageStyleTests {
         String statsPlain = PlainTextComponentSerializer.plainText().serialize(stats);
         assertTrue(statsPlain.contains("Chunks monitored: 3"));
         assertFalse(statsPlain.contains("│"));
+
+        // Clickable URL placeholder must resolve inside <click:open_url:'{url}'> rather than leaking raw tags.
+        String url = "https://modrinth.com/plugin/antiredstonelag";
+        Component download = mm.parseMessage(cfg.getMessages().getUpdateDownloadPlayer(), Map.of("url", url));
+        String downloadPlain = PlainTextComponentSerializer.plainText().serialize(download);
+        assertEquals("[AntiRedstoneLag] Download: " + url, downloadPlain);
+        assertTrue(containsOpenUrlClick(download, url));
+
+        // Explicit non-italic override for GUI lore.
+        Component nonItalicLore = mm.parseMessage("<color:#A0A0A0>State: <color:#00E262>ON")
+                .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
+        assertEquals(TextDecoration.State.FALSE, nonItalicLore.decoration(TextDecoration.ITALIC));
+    }
+
+    private static boolean containsOpenUrlClick(Component component, String expectedUrl) {
+        ClickEvent click = component.clickEvent();
+        if (click != null && click.action() == ClickEvent.Action.OPEN_URL && expectedUrl.equals(click.value())) {
+            return true;
+        }
+        for (Component child : component.children()) {
+            if (containsOpenUrlClick(child, expectedUrl)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

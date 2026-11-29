@@ -4,6 +4,7 @@ import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemLore;
 import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.ayosynk.antiRedstoneLag.AntiRedstoneLag;
 import org.ayosynk.antiRedstoneLag.config.ConfigManager;
 import org.ayosynk.antiRedstoneLag.config.MessageManager;
@@ -522,11 +523,11 @@ public class StaffGuiManager {
 
     private ItemStack buildItem(Material material, String nameTemplate, List<String> loreTemplates, boolean glint) {
         ItemStack item = ItemStack.of(material);
-        item.setData(DataComponentTypes.ITEM_NAME, messageManager.parseMessage(nameTemplate));
+        item.setData(DataComponentTypes.ITEM_NAME, nonItalic(messageManager.parseMessage(nameTemplate)));
         if (loreTemplates != null && !loreTemplates.isEmpty()) {
             List<Component> loreLines = new ArrayList<>(loreTemplates.size());
             for (String line : loreTemplates) {
-                loreLines.add(line.isEmpty() ? Component.empty() : messageManager.parseMessage(line));
+                loreLines.add(line.isEmpty() ? Component.empty() : nonItalic(messageManager.parseMessage(line)));
             }
             item.setData(DataComponentTypes.LORE, ItemLore.lore(loreLines));
         }
@@ -537,6 +538,10 @@ public class StaffGuiManager {
                 .addHiddenComponents(DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS)
                 .build());
         return item;
+    }
+
+    private static Component nonItalic(Component component) {
+        return component.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
     private static void fillBorder(Inventory inv, int size) {

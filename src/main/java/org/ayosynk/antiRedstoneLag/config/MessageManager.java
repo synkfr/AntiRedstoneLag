@@ -158,19 +158,13 @@ public class MessageManager {
                 ? messagesConfig.getMessages().getPrefix()
                 : "";
         String expanded = template.replace("{prefix}", prefix != null ? prefix : "");
-        if (placeholders == null || placeholders.isEmpty()) {
-            return parseComponent(expanded);
+        if (placeholders != null && !placeholders.isEmpty()) {
+            for (Map.Entry<String, String> entry : placeholders.entrySet()) {
+                String val = entry.getValue() != null ? entry.getValue() : "";
+                expanded = expanded.replace("{" + entry.getKey() + "}", val);
+            }
         }
-        // Parse MiniMessage structure first when placeholders may contain raw user text,
-        // or replace known formatting placeholders safely.
-        Component result = parseComponent(expanded);
-        for (Map.Entry<String, String> entry : placeholders.entrySet()) {
-            String key = entry.getKey();
-            String val = entry.getValue() != null ? entry.getValue() : "";
-            Component replacement = val.contains("<") || val.contains("&") ? parseComponent(val) : Component.text(val);
-            result = result.replaceText(t -> t.matchLiteral("{" + key + "}").replacement(replacement));
-        }
-        return result;
+        return parseComponent(expanded);
     }
 
     public static Component parseComponent(String message) {
