@@ -6,7 +6,7 @@ Every command starts with `/arl` or `/antiredstonelag`.
 
 | Command | Behavior | Permission |
 | :--- | :--- | :--- |
-| `/arl gui` | Open the interactive Staff Inventory GUI (`#1F1F1F` panels) | `antiredstonelag.gui` |
+| `/arl gui` | Open the interactive Staff Inventory GUI (`#1F1F1F` panels, alias `/arl menu`) | `antiredstonelag.gui` |
 | `/arl redstone on` | Enable protection using your configured `removal-action` (switches `NOTIFY` back to `FREEZE`) | `antiredstonelag.redstone` |
 | `/arl redstone off` | Disable redstone throttling and clear active freezes and chunk locks | `antiredstonelag.redstone` |
 | `/arl redstone notify` | Keep protection in notification-only mode so farms run untouched | `antiredstonelag.redstone` |
@@ -27,7 +27,7 @@ Every command starts with `/arl` or `/antiredstonelag`.
 | `/arl snapshot [list\|view\|tp\|highlight\|delete\|clear]` | Inspect, highlight, delete, or teleport to persisted lag snapshots | `antiredstonelag.snapshot` |
 | `/arl clear [type\|count\|cancel\|timer\|pause\|resume]` | Clear `items`, `all`, `mobs`, `projectiles`, `xp`, or `vehicles`, or control the timer | `antiredstonelag.clear` |
 | `/arl stats` | Print monitored chunks, blocks, freezes, lockdowns, mitigations, and TPS percentage | `antiredstonelag.stats` |
-| `/arl logs [latest\|tail [lines]]` | Show log status, latest log file metadata, or recent log lines | `antiredstonelag.logs` |
+| `/arl logs [latest\|download\|tail [lines]]` | Show log status, latest log file metadata, or recent log lines | `antiredstonelag.logs` |
 | `/arl reload` | Reload `config.yml`, `messages.yml`, ClearLagg rules, and scheduler intervals | `antiredstonelag.reload` |
 | `/arl help` | Print command usage | `antiredstonelag.use` |
 

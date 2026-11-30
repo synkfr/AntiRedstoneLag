@@ -20,9 +20,9 @@ const modes: ModeSpec[] = [
     label: 'Freeze',
     command: '/arl redstone on',
     summary: 'Pauses fast clocks safely',
-    detail: 'Freezes fast clocks for 15 seconds without breaking blocks.',
-    configSnippet: `redstone-enabled: true\nremoval-action: FREEZE\nfreeze:\n  duration-seconds: 15`,
-    outputSnippet: `[ARL] Clock paused 15s.\nBlocks stay intact.`
+    detail: 'Freezes sustained clocks for 15 seconds without breaking blocks or flagging brief vanilla farm waves.',
+    configSnippet: `redstone-enabled: true\nremoval-action: FREEZE\nchunk-threshold: 800\nblock-threshold: 30`,
+    outputSnippet: `[AntiRedstoneLag] Clock at 142, 64, -88\npaused for 15s (high frequency).`
   },
   {
     key: 'notify',
@@ -31,7 +31,7 @@ const modes: ModeSpec[] = [
     summary: 'Keeps farms running and alerts staff',
     detail: 'Skips blocking and sends coordinates, counts, and culprit names.',
     configSnippet: `redstone-enabled: true\nremoval-action: NOTIFY\nalerts:\n  notify-on-tps-lag: true`,
-    outputSnippet: `[!] 142, 64, -88 (Chunk: 612)\nCulprit: Klyde (Nearby)`
+    outputSnippet: `[AntiRedstoneLag] High activity at\n142, 64, -88 | Culprit: Klyde`
   },
   {
     key: 'off',
@@ -40,7 +40,7 @@ const modes: ModeSpec[] = [
     summary: 'Turns limiting off immediately',
     detail: 'Stops throttling and clears active freezes and chunk locks.',
     configSnippet: `redstone-enabled: false`,
-    outputSnippet: `[!] Protection disabled.\nRedstone runs unrestricted.`
+    outputSnippet: `[AntiRedstoneLag] You have disabled\nredstone protection.`
   },
   {
     key: 'remove',
@@ -49,7 +49,7 @@ const modes: ModeSpec[] = [
     summary: 'Breaks repeating lag machines',
     detail: 'Drops or clears offending blocks on strict servers.',
     configSnippet: `redstone-enabled: true\nremoval-action: DROP`,
-    outputSnippet: `[!] OBSERVER broken\nat 142, 64, -88`
+    outputSnippet: `Lag Machine Mitigated\nBlock: OBSERVER | Action: DROP`
   }
 ]
 
@@ -175,7 +175,7 @@ onBeforeUnmount(() => {
           </p>
           <div class="arl-actions">
             <a class="key key--primary" :href="withBase('/guide/installation')">Read the guide</a>
-            <a class="key" href="https://modrinth.com/plugin/antiredstonelag" target="_blank" rel="noreferrer">Download 26.5</a>
+            <a class="key" href="https://modrinth.com/plugin/antiredstonelag" target="_blank" rel="noreferrer">Download 2.0.0</a>
           </div>
           <div class="arl-cmd">
             <code class="arl-cmd__code">/arl redstone notify</code>
@@ -257,6 +257,11 @@ onBeforeUnmount(() => {
             </thead>
             <tbody>
               <tr class="is-featured">
+                <td class="arl-table__cmd">/arl gui</td>
+                <td>Open the interactive Staff Inventory GUI</td>
+                <td class="arl-table__perm">antiredstonelag.gui</td>
+              </tr>
+              <tr>
                 <td class="arl-table__cmd">/arl redstone</td>
                 <td>Toggle protection or notify mode</td>
                 <td class="arl-table__perm">antiredstonelag.redstone</td>
@@ -268,13 +273,18 @@ onBeforeUnmount(() => {
               </tr>
               <tr>
                 <td class="arl-table__cmd">/arl inspect</td>
-                <td>Live BossBar chunk UPS meter</td>
+                <td>Live BossBar, ActionBar, and particle inspector</td>
                 <td class="arl-table__perm">antiredstonelag.inspect</td>
               </tr>
               <tr>
                 <td class="arl-table__cmd">/arl snapshot</td>
-                <td>Inspect or jump to lag sites</td>
+                <td>Inspect, highlight, or jump to persisted lag sites</td>
                 <td class="arl-table__perm">antiredstonelag.snapshot</td>
+              </tr>
+              <tr>
+                <td class="arl-table__cmd">/arl unfreeze / unlock</td>
+                <td>Clear active clock freezes or chunk lockdowns</td>
+                <td class="arl-table__perm">antiredstonelag.control</td>
               </tr>
               <tr>
                 <td class="arl-table__cmd">/arl clear</td>
@@ -318,7 +328,7 @@ adaptive:
         <div class="arl-footer__inner">
           <div>
             <div class="arl-footer__brand">AntiRedstoneLag</div>
-            <p class="arl-footer__meta">Version 26.5, MIT License, Paper and Folia 1.21.4 to 26.3</p>
+            <p class="arl-footer__meta">Version 2.0.0, MIT License, Paper and Folia 1.21.6+</p>
           </div>
           <nav class="arl-footer__links" aria-label="Footer links">
             <a :href="withBase('/guide/installation')">Install</a>

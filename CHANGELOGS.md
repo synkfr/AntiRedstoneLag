@@ -5,7 +5,7 @@
 ### Architecture & Upgrade
 - Full modular rewrite targeting Java 21 and Paper/Purpur/Folia 1.21.6+ (`api-version: '1.21'`).
 - Added automatic v1 → v2 safety backup (`config.yml.bk` and `messages.yml.bk`), compatible v1 `config.yml` migration, and legacy `stats.yml` migration.
-- Rebuilt `messages.yml` and all command/GUI templates using clean MiniMessage hex styling (`#00E262`, `#E20000`, `#E2B700`, `#A0A0A0`, `#FFFFFF`, `#1F1F1F`), removing hardcoded chat strings and legacy ASCII boxes.
+- Rebuilt `messages.yml` and all command/GUI templates using clean MiniMessage hex styling (`#00E262`, `#E20000`, `#E2B700`, `#A0A0A0`, `#FFFFFF`, `#1F1F1F`), substituting `{placeholders}` prior to MiniMessage parsing so `<click:open_url:...>` links render properly, and setting non-italic `TextDecoration.ITALIC` defaults on GUI item names and lore.
 - Switched `/arl` to native Paper Brigadier command registration (`ArlCommandTree`) and added cancellable `TaskHandle` scheduling so `/arl reload` resyncs interval timers cleanly.
 
 ### Additions

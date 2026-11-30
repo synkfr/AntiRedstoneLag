@@ -1,7 +1,7 @@
 # AntiRedstoneLag
 
 [![Version](https://img.shields.io/badge/version-2.0.0-blue?style=flat-square)](https://github.com/synkfr/AntiRedstoneLag/releases)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.6--1.21.11-green?style=flat-square)](https://papermc.io/)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.21.6%2B-green?style=flat-square)](https://papermc.io/)
 [![License](https://img.shields.io/badge/license-MIT-orange?style=flat-square)](LICENSE)
 
 AntiRedstoneLag stops runaway redstone clocks, 0-tick piston loops, crafter/hopper spam, and entity lag on Paper, Purpur, and Folia servers without destroying player farms.
@@ -30,7 +30,7 @@ Requires Java 21 or newer on Paper, Purpur, or Folia (Minecraft 1.21.6+).
 
 | Command | Purpose | Permission |
 | :--- | :--- | :--- |
-| `/arl gui` | Open the interactive Staff Inventory GUI | `antiredstonelag.gui` |
+| `/arl gui` | Open the interactive Staff Inventory GUI (`menu` alias) | `antiredstonelag.gui` |
 | `/arl redstone <on\|off\|notify\|status>` | Switch protection on, off, or notify-only | `antiredstonelag.redstone` |
 | `/arl alerts <on\|off\|status>` | Mute or enable staff lag alerts | `antiredstonelag.alerts` |
 | `/arl inspect [seconds]` | Toggle BossBar, ActionBar, and particle inspector | `antiredstonelag.inspect` |
@@ -41,7 +41,7 @@ Requires Java 21 or newer on Paper, Purpur, or Folia (Minecraft 1.21.6+).
 | `/arl unlock <all\|here>` | Unlock locked chunks | `antiredstonelag.control` |
 | `/arl whitelist <add\|remove\|list> [world cx cz]` | Edit monitored chunk whitelist | `antiredstonelag.control` |
 | `/arl stats` | Show monitored chunks, blocks, and mitigations | `antiredstonelag.stats` |
-| `/arl logs [latest\|tail]` | View latest log metadata or recent log entries | `antiredstonelag.logs` |
+| `/arl logs [latest\|download\|tail]` | View latest log metadata or recent log entries | `antiredstonelag.logs` |
 | `/arl reload` | Reload `config.yml`, `messages.yml`, and schedulers | `antiredstonelag.reload` |
 | `/arl help` | List available commands | `antiredstonelag.use` |
 

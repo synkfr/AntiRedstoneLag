@@ -63,6 +63,56 @@ detectors:
     action: REMOVE_EXCESS
 ```
 
+## TPS lag alerts, adaptive scaling, and messages
+
+```yaml
+alerts:
+  enabled: true
+  log-to-console: true
+  notify-on-tps-lag: true
+  only-when-lagging: false
+
+freeze:
+  enabled: true
+  duration-seconds: 15
+  max-freeze-attempts: 3
+  notify-on-resume: true
+
+adaptive:
+  enabled: true
+  target-mspt: 40.0
+  min-tps: 18.0
+  healthy-headroom-multiplier: 1.5
+
+proximity:
+  enabled: true
+  player-radius: 96
+  unattended-strict-multiplier: 0.8
+
+lockdown:
+  enabled: true
+  duration-seconds: 60
+
+warning:
+  enabled: true
+  threshold-percent: 80
+
+inspector:
+  default-duration-seconds: 30
+  max-duration-seconds: 300
+  show-block-particles: true
+  show-chunk-borders: true
+  show-actionbar: true
+
+gui:
+  enabled: true
+  refresh-ticks: 20
+```
+
+- `notify-on-tps-lag`: On Paper and Purpur, alerts staff with the busiest redstone chunk and culprit whenever TPS drops below `min-tps` or MSPT rises above `target-mspt`.
+- `only-when-lagging`: Suppresses threshold, freeze, and lockdown notifications while TPS and MSPT are healthy.
+- `messages.yml` (`messages-version: 2`): Uses Adventure MiniMessage with `#00E262` (green), `#E20000` (red), `#E2B700` (yellow), `#A0A0A0` (gray), `#FFFFFF` (white), and `#1F1F1F` (GUI titles). Setting any string in `messages.yml` to `""` suppresses that line completely.
+
 ## Per-world overrides (`worlds`)
 
 Override `chunk-threshold`, `block-threshold`, `removal-action`, or `clearlagg-enabled` for specific worlds:
